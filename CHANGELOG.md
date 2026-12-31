@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Changed
+- CI: Renamed the Linux test step in `.github/workflows/ci.yml` to remove the stale `31-package` count, added `hl_openssl` and `hl_interop` to the cross-compile loop, and added `hl_pg` via `hlc build -c --target` so its `hl_crypto` dependency resolves cleanly.
+
 ### Added
 - `hl_zip`: Added pure-H clean-room 7z v0.4 archive container support (`src/sevenz.hln`) with `Copy` (`0x00`) and `LZMA2` (`0x21`) encode/decode plus `LZMA1` (`0x030101`) decode (used by default `7z` archives for `kEncodedHeader`), solid and non-solid multi-file folders, empty files and directories (`kEmptyStream`/`kEmptyFile`), UTF-16LE filenames, `StartHeader`/`NextHeader`/folder/file CRC-32 validation, header/unpack/dictionary/depth limits, and extraction path checks (rejecting `..`, `.`, empty segments, leading/trailing `/`, `\`, drive prefixes, NUL, control bytes, duplicates, and `kAnti` entries). Encryption/AES, BCJ/BCJ2/Delta/ARM/SPARC filters, PPMd, Deflate, BZip2, Zstandard-in-7z, multi-volume archives, symlinks, and writing `kEncodedHeader` (written archives emit uncompressed non-solid `kHeader`) are out of scope. Re-exported `SevenZEntry`, `is_7z_magic`, `compress_7z_bytes`, `decompress_7z_bytes`, `create_7z_archive`, `extract_7z_archive`, `list_7z_archive`, and `verify_7z_archive` from `src/lib.hln`, wired `--format 7z` (with `-0` for Copy) and magic auto-detection on `-d`/`-t`/`-l` into `src/main.hln`, and added unit, security, and bidirectional `7z` interop tests in `tests/sevenz_test.hln`.
 - `hlgraphics`: Added `@[nogc]` zero-allocation `canvas_fill_arc` (anti-aliased radial ring/arc fill with modulo-360 wrap-around handling and clip/overflow bounds checks) and `canvas_fill_ring` helper in `src/canvas.hln`, with unit and pixel-readback tests in `tests/hlgraphics_test.hln`.

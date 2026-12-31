@@ -53,6 +53,7 @@ Contributions are submitted under the license of the repository or package being
 ## Pull requests
 
 - Keep each pull request focused on one change.
+- Build and test your changes locally before opening a pull request; untested AI-generated diffs will be closed.
 - Say what changed and which test commands you ran.
 - Preserve existing platform backends and public APIs unless a breaking change was agreed beforehand.
 - Do not include personal names, home directory paths, email addresses, hostnames, private IP addresses, or credentials in code, tests, docs, or commit messages.
