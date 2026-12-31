@@ -1230,6 +1230,7 @@ def dec_parse(s: String) -> Result[Decimal, String]
   end
   digits = Array[U8].new()
   seen_dot = false
+  saw_exp = false
   frac_digits: I32 = 0
   while pos < s.len
     ch = s[pos]
@@ -1243,6 +1244,7 @@ def dec_parse(s: String) -> Result[Decimal, String]
       seen_dot = true
       pos += 1
     elsif ch == 101 or ch == 69
+      saw_exp = true
       pos += 1
       break
     else
@@ -1253,7 +1255,7 @@ def dec_parse(s: String) -> Result[Decimal, String]
     return Result[Decimal, String].err("no digits in decimal")
   end
   exp: I32 = 0
-  if pos < s.len
+  if saw_exp or pos < s.len
     exp_neg = false
     if s[pos] == 45
       exp_neg = true
